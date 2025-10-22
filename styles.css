@@ -1,0 +1,274 @@
+/* MindPop Chrome Extension Styles */
+
+/* Floating Icon Styles */
+#mindpop-floating-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10000;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+}
+
+#mindpop-floating-icon:hover {
+  transform: scale(1.1);
+}
+
+.mindpop-icon-container {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.mindpop-icon-container:hover {
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Popup Styles */
+#mindpop-summary-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.mindpop-popup-content {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 600px;
+  width: 100%;
+  max-height: 80vh;
+  overflow: hidden;
+  animation: mindpop-slideIn 0.3s ease-out;
+}
+
+@keyframes mindpop-slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mindpop-popup-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.mindpop-popup-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.mindpop-close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.mindpop-close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.mindpop-popup-body {
+  padding: 24px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* Loading Styles */
+.mindpop-loading {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.mindpop-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f4f6;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  animation: mindpop-spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes mindpop-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.mindpop-loading p {
+  color: #6b7280;
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Summary Text Styles */
+.mindpop-summary-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #374151;
+  margin-bottom: 24px;
+  white-space: pre-wrap;
+}
+
+.mindpop-summary-text ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.mindpop-summary-text li {
+  margin: 8px 0;
+  padding-left: 20px;
+  position: relative;
+}
+
+.mindpop-summary-text li::before {
+  content: "•";
+  color: #667eea;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+/* Error Text Styles */
+.mindpop-error-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #dc2626;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+
+/* Action Buttons */
+.mindpop-popup-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.mindpop-copy-btn,
+.mindpop-close-btn-secondary {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mindpop-copy-btn {
+  background: #667eea;
+  color: white;
+}
+
+.mindpop-copy-btn:hover {
+  background: #5a67d8;
+  transform: translateY(-1px);
+}
+
+.mindpop-close-btn-secondary {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.mindpop-close-btn-secondary:hover {
+  background: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .mindpop-popup-content {
+    background: #1f2937;
+    color: white;
+  }
+  
+  .mindpop-popup-header {
+    border-bottom-color: #374151;
+  }
+  
+  .mindpop-summary-text {
+    color: #d1d5db;
+  }
+  
+  .mindpop-summary-text li::before {
+    color: #8b5cf6;
+  }
+  
+  .mindpop-loading p {
+    color: #9ca3af;
+  }
+  
+  .mindpop-close-btn-secondary {
+    background: #374151;
+    color: #d1d5db;
+  }
+  
+  .mindpop-close-btn-secondary:hover {
+    background: #4b5563;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+  .mindpop-popup-content {
+    margin: 10px;
+    max-height: 90vh;
+  }
+  
+  .mindpop-popup-body {
+    padding: 20px;
+  }
+  
+  .mindpop-popup-actions {
+    flex-direction: column;
+  }
+  
+  .mindpop-copy-btn,
+  .mindpop-close-btn-secondary {
+    width: 100%;
+  }
+}
