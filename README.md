@@ -1,203 +1,203 @@
 # MindPop – Summaries that pop where you read
 
-A Chrome extension that provides AI-powered webpage summarization using OpenAI's GPT models. Click the floating icon on any webpage to get an instant AI summary of the content.
-
-## ✨ Features
-
-- **One-Click Summarization**: Click the floating sparkles icon to get concise, bullet-pointed summaries
-- **Smart Text Extraction**: Automatically extracts main content from articles, blog posts, and other web pages
-- **Modern UI**: Clean, responsive popup with loading states and error handling
-- **Secure API Key Storage**: Your OpenAI API key is stored securely in Chrome's sync storage
-- **Dark Mode Support**: Automatically adapts to your system theme
-- **Copy to Clipboard**: Easy one-click copying of generated summaries
-
-## 🚀 Quick Start
-
-### 1. Install the Extension
-
-1. Download or clone this repository
-2. Open Chrome and navigate to `chrome://extensions/`
-3. Enable "Developer mode" in the top right corner
-4. Click "Load unpacked" and select the `mindpop` folder
-5. The MindPop extension should now appear in your extensions list
-
-### 2. Configure Your API Key
-
-1. Click the MindPop extension icon in your Chrome toolbar
-2. Enter your OpenAI API key (starts with `sk-`)
-3. Click "Save API Key" to store it securely
-4. Optionally, click "Test Connection" to verify your API key works
-
-### 3. Start Summarizing
-
-1. Visit any webpage you want to summarize
-2. Look for the floating sparkles icon in the bottom-right corner
-3. Click the icon to generate an AI summary
-4. Copy the summary or close the popup when done
-
-## 🔧 Setup Instructions
-
-### Prerequisites
-
-- Google Chrome browser
-- OpenAI API key ([Get one here](https://platform.openai.com/api-keys))
-
-### Installation Steps
-
-1. **Clone the Repository**
-   ```bash
-   git clone <repository-url>
-   cd mindpop
-   ```
-
-2. **Load in Chrome**
-   - Open Chrome and go to `chrome://extensions/`
-   - Enable "Developer mode"
-   - Click "Load unpacked"
-   - Select the `mindpop` folder
-
-3. **Configure API Key**
-   - Click the MindPop icon in your toolbar
-   - Enter your OpenAI API key
-   - Save and test the connection
-
-## 📁 Project Structure
-
-```
-mindpop/
-├── manifest.json          # Chrome extension manifest (Manifest v3)
-├── background.js          # Service worker for API calls
-├── contentScript.js       # Content script for text extraction and UI
-├── popup.html            # Settings page HTML
-├── popup.js              # Settings page JavaScript
-├── styles.css            # Extension styles
-├── config.js             # Configuration constants
-├── icons/                # Extension icons
-│   ├── icon16.png
-│   ├── icon48.png
-│   └── icon128.png
-└── README.md             # This file
-```
-
-## 🔒 Security & Privacy
-
-- **API Key Storage**: Your OpenAI API key is stored securely in Chrome's sync storage
-- **No Data Collection**: The extension doesn't collect or store any personal data
-- **Local Processing**: Text extraction happens locally in your browser
-- **Secure API Calls**: All API calls are made directly to OpenAI's secure endpoints
-
-## 🛠️ Configuration
-
-### API Key Setup
-
-1. Get your API key from [OpenAI Platform](https://platform.openai.com/api-keys)
-2. Open the extension popup
-3. Enter your API key (format: `sk-...`)
-4. Click "Save API Key"
-
-### Model Configuration
-
-The extension uses `gpt-5` by default. You can modify the model in `background.js`:
-
-```javascript
-this.config = {
-  OPENAI: {
-    MODEL: 'gpt-5', // Change this to your preferred model
-    MAX_COMPLETION_TOKENS: 500,
-    TEMPERATURE: 0.7
-  }
-};
-```
-
-## 🎨 Customization
-
-### Styling
-
-The extension uses custom CSS for styling. You can modify `styles.css` to change:
-- Colors and gradients
-- Popup dimensions
-- Animation effects
-- Dark mode appearance
-
-### Text Extraction
-
-The content script uses multiple methods to extract readable text:
-1. Common article selectors (`article`, `[role="main"]`, etc.)
-2. Largest paragraph detection
-3. Body text fallback
-
-You can modify the extraction logic in `contentScript.js`.
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-**"No readable content found"**
-- The page might not have enough text content
-- Try refreshing the page and clicking the icon again
-
-**"API key not configured"**
-- Make sure you've entered your OpenAI API key in the settings
-- Verify the key starts with `sk-`
-
-**"Connection failed"**
-- Check your internet connection
-- Verify your API key is valid and has credits
-- Try testing the connection in the settings
-
-**Extension not working**
-- Reload the extension in `chrome://extensions/`
-- Check the browser console for error messages
-- Ensure the extension has the necessary permissions
-
-### Debug Mode
-
-To enable debug logging, open Chrome DevTools and check the Console tab for error messages.
-
-## 📝 API Usage
-
-The extension makes requests to OpenAI's Chat Completions API:
-
-```javascript
-{
-  model: 'gpt-5',
-  messages: [
-    {
-      role: 'user',
-      content: 'Summarize the following text in a clear, concise format with 3-4 key bullet points. Focus on the most important information and actionable insights. Use bullet points (•) to highlight main points. Keep it brief but meaningful:\n\n[TEXT_HERE]'
-    }
-  ],
-  max_completion_tokens: 300,
-  temperature: 0.7
-}
-```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🙏 Acknowledgments
-
-- OpenAI for providing the GPT API
-- Chrome Extensions team for the Manifest v3 specification
-- Mozilla for Readability.js inspiration
-
-## 📞 Support
-
-If you encounter any issues or have questions:
-
-1. Check the troubleshooting section above
-2. Open an issue on GitHub
-3. Check the Chrome extension documentation
+MindPop is a **Chrome extension (Manifest V3)** that summarizes the page you are reading using **OpenAI’s Chat Completions API**. A floating control on each page extracts readable text locally, sends it to a background service worker, and shows the summary in an on-page popup. Your **OpenAI API key is entered in the extension UI** and stored in **Chrome sync storage**—there is **no server** and **no `.env` file** used when the extension runs in the browser.
 
 ---
 
-**MindPop** - Making web content digestible, one summary at a time! ✨
+## Suggested GitHub description (copy-paste)
+
+Use this in the GitHub repository **About** description field (under 350 characters):
+
+> Chrome extension (MV3) that summarizes any webpage with OpenAI. Floating UI on each tab; API key saved in Chrome sync. Vanilla JS, no build step.
+
+Shorter one-liner:
+
+> AI webpage summaries in Chrome—OpenAI-powered, Manifest V3, keys stored locally in sync storage.
+
+---
+
+## What this app is
+
+- A **browser extension** for **Google Chrome** (and other Chromium browsers that support unpacked extensions the same way).
+- It adds a **floating sparkles icon** on web pages. Clicking it **extracts text** from the DOM, **calls OpenAI** from the **background service worker**, and displays a **bullet-style summary** overlay.
+- A **toolbar popup** (`popup.html`) is the **settings** screen: save, test, or clear your OpenAI API key.
+
+---
+
+## How it works (architecture)
+
+1. **Content script** (`contentScript.js`, injected on `<all_urls>` via `manifest.json`):
+   - Injects the floating button and summary UI into the page.
+   - On click: runs **text extraction** (article/main selectors, then largest paragraph, then body fallback), enforces a minimum length, then sends a message to the background script.
+
+2. **Background service worker** (`background.js`):
+   - Listens for messages with `action: 'summarize'`.
+   - Reads the API key from `chrome.storage.sync` (key: `openaiApiKey`).
+   - Calls `https://api.openai.com/v1/chat/completions` with `fetch`.
+   - Primary model is **`gpt-5`** in code; on model-related errors or empty content it may fall back to **`gpt-4o-mini`**, then **`gpt-3.5-turbo`** with adjusted parameters.
+
+3. **Popup** (`popup.html` + `popup.js`):
+   - Persists the key with `chrome.storage.sync.set({ openaiApiKey })`.
+   - Validates that the key starts with `sk-`.
+
+4. **Styling** (`styles.css`): Injected with the content script for the floating UI; popup has its own inline styles in `popup.html`.
+
+```mermaid
+flowchart LR
+  subgraph page[Web page]
+    CS[contentScript.js]
+  end
+  subgraph chrome[Chrome extension]
+    BG[background.js service worker]
+    POP[popup settings]
+    SYNC[(chrome.storage.sync)]
+  end
+  API[OpenAI Chat Completions API]
+  CS -->|runtime.sendMessage summarize| BG
+  POP -->|save key| SYNC
+  BG -->|read key| SYNC
+  BG -->|HTTPS POST| API
+  BG -->|summary| CS
+```
+
+---
+
+## Environment variables and `.env`
+
+| Topic | Detail |
+|--------|--------|
+| **Runtime** | The extension **does not read `.env`**. There is no Node process in production use. |
+| **Secrets** | Set your **OpenAI API key** in the extension **popup** (toolbar icon). It is stored under the sync key **`openaiApiKey`**. |
+| **Optional** | If you later add Node scripts, tests, or a build pipeline, you might use **`OPENAI_API_KEY`** in a **`.env`** file locally. That file is **gitignored**; never commit real keys. |
+
+There is **no** required `.env` file to run MindPop as an unpacked extension today.
+
+---
+
+## Tech stack
+
+| Layer | Technology |
+|--------|------------|
+| Platform | Chrome **Manifest V3** |
+| Languages | **JavaScript** (ES classes), **HTML**, **CSS** |
+| APIs | **Chrome Extensions API** (`storage`, `scripting`, `activeTab`, `runtime` messaging) |
+| AI | **OpenAI Chat Completions** (`fetch` from the service worker) |
+| Build | **None**—load the folder as **Load unpacked** (see below) |
+| Package metadata | `package.json` (scripts are placeholders; **no npm dependencies** in this repo) |
+
+Configuration constants also appear in `config.js` (for reference / optional `window.MINDPOP_CONFIG`) and are **duplicated** in `background.js` for the service worker context.
+
+---
+
+## Permissions (`manifest.json`)
+
+- **`activeTab`** – interact with the current tab as needed for the extension action.
+- **`storage`** – save and read the API key in sync storage.
+- **`scripting`** – extension scripting capabilities as declared.
+- **`host_permissions`: `https://api.openai.com/*`** – call OpenAI from the service worker.
+
+---
+
+## Quick start
+
+### Prerequisites
+
+- **Google Chrome** (or compatible Chromium browser).
+- An **OpenAI API key** from [OpenAI API keys](https://platform.openai.com/api-keys).
+
+### Install (unpacked)
+
+1. Clone or download this repository.
+2. Open `chrome://extensions/`.
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and select the **`mindpop`** project folder (the one containing `manifest.json`).
+
+### Configure
+
+1. Click the **MindPop** icon in the toolbar to open **settings**.
+2. Paste your API key (must start with `sk-`), then **Save**.
+3. Use **Test connection** if available in your build.
+4. Open any article-like page, click the **floating icon**, and wait for the summary.
+
+### Optional: `npm`
+
+```bash
+npm install   # only if you add dependencies later; currently none
+```
+
+`package.json` includes placeholder `test`, `build`, and `lint` scripts.
+
+---
+
+## Project structure
+
+```
+mindpop/
+├── manifest.json       # MV3 manifest, permissions, content scripts, background
+├── background.js       # Service worker: OpenAI calls, message handler
+├── contentScript.js    # Floating UI, text extraction, messaging
+├── popup.html          # Settings UI
+├── popup.js            # Save / test / clear API key
+├── styles.css          # Content-script UI styles
+├── config.js           # Shared default constants (not imported by MV3 worker by default)
+├── package.json        # Metadata and placeholder scripts
+├── icons/              # icon16.svg, icon48.svg, icon128.svg
+├── test-page.html      # Local HTML sample for manual testing (optional)
+└── README.md
+```
+
+**Note:** `manifest.json` references **`icons/icon16.png`**, **`icon48.png`**, and **`icon128.png`**. The repository currently includes **SVG** icons under `icons/`. For Chrome to show toolbar icons correctly, either **add PNG files** at those paths or **update `manifest.json`** to point at assets Chrome accepts for your target sizes.
+
+---
+
+## Configuration (models and limits)
+
+Editable in **`background.js`** (service worker):
+
+- **`OPENAI.MODEL`** – default `gpt-5`.
+- **`OPENAI.MAX_COMPLETION_TOKENS`** – completion length cap for the primary request.
+- **`OPENAI.TEMPERATURE`** – sampling temperature.
+- **`OPENAI.API_URL`** – `https://api.openai.com/v1/chat/completions`.
+
+`config.js` holds similar defaults for **`TEXT`** length hints and **`UI`** dimensions; the content script may use its own limits—check `contentScript.js` for truncation behavior.
+
+---
+
+## Security and privacy
+
+- The **API key** lives in **Chrome sync storage** on Google’s side, scoped to the extension, not in repo files.
+- **Page text** is sent to **OpenAI** over HTTPS when you request a summary; review [OpenAI’s policies](https://openai.com/policies) for data handling.
+- **No separate backend** is included in this project.
+
+---
+
+## Troubleshooting
+
+| Issue | What to try |
+|--------|-------------|
+| No summary / “API key not configured” | Open the popup and save a valid `sk-` key. |
+| “No readable content” | Page may be too short or mostly non-text; try another page or wait for full load. |
+| Model errors | Code may fall back to `gpt-4o-mini` / `gpt-3.5-turbo`; ensure your key has access and billing. |
+| Icons missing | Align `manifest.json` icon paths with real **PNG** (or supported) files. |
+| Stale code | On `chrome://extensions/`, click **Reload** for MindPop. |
+
+Use **DevTools** → **Console** on the page (content script) and **Service Worker** “Inspect” for `background.js` logs.
+
+---
+
+## Contributing
+
+1. Fork the repository.
+2. Create a branch for your change.
+3. Test with **Load unpacked** and real pages.
+4. Open a pull request with a short description of behavior and risk.
+
+---
+
+## License
+
+This project is marked as **MIT** in `package.json`. Add a **`LICENSE`** file in the repo when you publish if you want the standard GitHub license display.
+
+---
+
+**MindPop** — short summaries where you already read.
